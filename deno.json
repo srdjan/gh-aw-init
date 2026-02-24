@@ -1,0 +1,27 @@
+{
+  "name": "@srdjan/gh-aw-init",
+  "version": "0.1.0",
+  "exports": "./src/main.ts",
+  "tasks": {
+    "dev": "deno run --allow-read --allow-write --allow-run --allow-env src/main.ts",
+    "check": "deno check src/main.ts",
+    "compile": "deno compile --allow-read --allow-write --allow-run --allow-env --output gh-aw-init src/main.ts",
+    "compile:all": "deno task compile:darwin-arm64 && deno task compile:darwin-amd64 && deno task compile:linux-amd64 && deno task compile:windows-amd64",
+    "compile:darwin-arm64": "deno compile --allow-read --allow-write --allow-run --allow-env --target aarch64-apple-darwin --output dist/gh-aw-init-darwin-arm64 src/main.ts",
+    "compile:darwin-amd64": "deno compile --allow-read --allow-write --allow-run --allow-env --target x86_64-apple-darwin --output dist/gh-aw-init-darwin-amd64 src/main.ts",
+    "compile:linux-amd64": "deno compile --allow-read --allow-write --allow-run --allow-env --target x86_64-unknown-linux-gnu --output dist/gh-aw-init-linux-amd64 src/main.ts",
+    "compile:windows-amd64": "deno compile --allow-read --allow-write --allow-run --allow-env --target x86_64-pc-windows-msvc --output dist/gh-aw-init-windows-amd64.exe src/main.ts"
+  },
+  "imports": {
+    "@clack/prompts": "npm:@clack/prompts@^0.9",
+    "@std/fs": "jsr:@std/fs@^1",
+    "@std/path": "jsr:@std/path@^1",
+    "@std/toml": "jsr:@std/toml@^1",
+    "@std/yaml": "jsr:@std/yaml@^1",
+    "picocolors": "npm:picocolors@^1"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  }
+}
